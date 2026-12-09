@@ -1,0 +1,14 @@
+ OnuID          SN                OnuType     DeviceType          CreationDate             State     LineProfile              Serv
+iceProfile           
+                                                                                                     ID      Name             ID  
+    Name             
+----------------------------------------------------------------------------------------------------------------------------------
+------------------------------
+ 1/0/1/1        CDTC00000001      gpon        --                  2026-08-01,13:34:43      active    235     PROF-AA          235 
+    PROF-AA          
+ 1/0/1/4        RCMG00000004      gpon        HT803G-WS2(N)       2026-08-01,13:34:44      active    23      Profil-BB        23  
+    PBB              
+ 1/0/1/5        CDTC00000005      gpon        FD512XW-R460        2026-08-01,13:34:44      active    235     PROF-AA          235 
+    PROF-AA          
+ 1/0/1/10       CDTC00000010      gpon        FD512XW-R460        2026-08-01,13:34:44      active    235     PROF-AA          235 
+    PROF-AA          

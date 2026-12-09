@@ -1,0 +1,8 @@
+ONU ID    SN                  Device Type           Creation Date          Line Profile         Service Profile        Description
+                                                                           ID      name         ID      name                      
+----------------------------------------------------------------------------------------------------------------------------------
+1/3/1     RCMG00000001        HT803G-1GE            2050-01-06,10:43:17    10      Inet-satu    10      Inet-Satu      lokasi.contoh.satu|ABC
+1/3/2     RCMG00000002        HT803G-WS2(N)         2025-02-24,14:55:59    18      WS2          18      WS2            PT.CONTOH-DUA-CABANG
+1/3/8     RCMG00000008        HT803-GP-N            2026-04-16,14:25:46    18      WS2          18      WS2            YAY.CONTOH-Site-KAFE-(C-01)
+1/3/14    RCMG00000014        HT803G-WS2(N)         2025-05-07,14:29:43    18      WS2          18      WS2            SEKOLAH-CONTOH
+1/3/17    RCMG00000017        HT803G-WS2(N)         2026-08-05,21:17:32    18      WS2          18      WS2            PT-CONTOH-LIMA

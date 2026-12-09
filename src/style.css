@@ -1,0 +1,371 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Onebit Brand Accent (used sparingly for brand mark, focus rings, subtle links) */
+  --color-onebit-primary: #009CDC;
+  --color-onebit-hover: #0088BE;
+  --color-onebit-dark: #003087;
+  --color-onebit-mid: #0060B6;
+  --color-onebit-light: #E8F6FC;
+  --color-onebit-pale: #F0F8FD;
+}
+
+:root {
+  --bg-canvas: #F8FAFC;
+  --bg-sidebar: #F1F5F9;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F8FAFC;
+  --border-hairline: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --btn-primary-bg: #009CDC;
+  --btn-primary-hover: #0088BE;
+  --btn-primary-text: #FFFFFF;
+}
+
+html.dark {
+  --bg-canvas: #090D14;
+  --bg-sidebar: #0C111B;
+  --bg-surface: #0F1520;
+  --bg-elevated: #161E2E;
+  --border-hairline: rgba(148, 163, 184, 0.12);
+  --border-strong: rgba(148, 163, 184, 0.22);
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --btn-primary-bg: #009CDC;
+  --btn-primary-hover: #0088BE;
+  --btn-primary-text: #FFFFFF;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* ==========================================================================
+   Dark Mode Overrides (Cool Obsidian / Slate)
+   Activated when <html class="dark"> is present
+   ========================================================================== */
+
+html.dark body {
+  background-color: #090D14;
+  color: #F8FAFC;
+}
+
+/* Canvas backgrounds */
+html.dark .bg-\[\#F0F8FD\],
+html.dark .bg-\[\#FAFAFA\],
+html.dark .bg-\[\#F8FAFC\],
+html.dark .bg-zinc-50 {
+  background-color: #090D14 !important;
+}
+
+/* Sidebar */
+html.dark .bg-\[\#F4F4F5\],
+html.dark .bg-\[\#F1F5F9\] {
+  background-color: #0C111B !important;
+}
+
+/* Cards, Tables, Navbars, Modals */
+html.dark .bg-white,
+html.dark .bg-white\/95 {
+  background-color: #0F1520 !important;
+}
+
+/* Table headers & elevated surfaces */
+html.dark .bg-slate-50,
+html.dark .bg-slate-50\/60,
+html.dark .bg-slate-50\/70,
+html.dark .bg-slate-50\/80,
+html.dark .bg-zinc-50\/70,
+html.dark .bg-zinc-50\/80,
+html.dark .bg-gray-50,
+html.dark .bg-neutral-50 {
+  background-color: #161E2E !important;
+}
+
+html.dark .bg-slate-100,
+html.dark .bg-zinc-100,
+html.dark .bg-gray-100,
+html.dark .bg-neutral-100 {
+  background-color: #161E2E !important;
+}
+
+html.dark .bg-slate-200,
+html.dark .bg-zinc-200,
+html.dark .bg-zinc-200\/70,
+html.dark .bg-gray-200 {
+  background-color: #1E293B !important;
+}
+
+/* Hairline Borders */
+html.dark .border-slate-100,
+html.dark .border-zinc-100,
+html.dark .border-gray-100 {
+  border-color: rgba(148, 163, 184, 0.08) !important;
+}
+
+html.dark .border-slate-200,
+html.dark .border-zinc-200,
+html.dark .border-gray-200,
+html.dark .border-neutral-200 {
+  border-color: rgba(148, 163, 184, 0.12) !important;
+}
+
+html.dark .border-slate-300,
+html.dark .border-zinc-300,
+html.dark .border-gray-300 {
+  border-color: rgba(148, 163, 184, 0.2) !important;
+}
+
+/* Tailwind v4 divide-y uses > :not(:last-child), so target > * directly */
+html.dark .divide-slate-100 > *,
+html.dark .divide-zinc-100 > *,
+html.dark .divide-gray-100 > *,
+html.dark .divide-y > * {
+  border-color: rgba(148, 163, 184, 0.08) !important;
+}
+
+html.dark .divide-slate-200 > *,
+html.dark .divide-zinc-200 > *,
+html.dark .divide-gray-200 > * {
+  border-color: rgba(148, 163, 184, 0.12) !important;
+}
+
+/* Hover States */
+html.dark .hover\:bg-slate-50:hover,
+html.dark .hover\:bg-slate-50\/70:hover,
+html.dark .hover\:bg-zinc-50:hover {
+  background-color: #161E2E !important;
+}
+
+html.dark .hover\:bg-slate-100:hover,
+html.dark .hover\:bg-zinc-100:hover {
+  background-color: #1E293B !important;
+}
+
+html.dark .hover\:bg-slate-200:hover,
+html.dark .hover\:bg-zinc-200:hover {
+  background-color: #334155 !important;
+}
+
+/* Typography */
+html.dark .text-slate-900,
+html.dark .text-zinc-900,
+html.dark .text-zinc-950 {
+  color: #F8FAFC !important;
+}
+
+html.dark .text-slate-800,
+html.dark .text-zinc-800 {
+  color: #F1F5F9 !important;
+}
+
+html.dark .text-slate-700,
+html.dark .text-zinc-700 {
+  color: #CBD5E1 !important;
+}
+
+html.dark .text-slate-600,
+html.dark .text-zinc-600 {
+  color: #94A3B8 !important;
+}
+
+html.dark .text-slate-500,
+html.dark .text-zinc-500 {
+  color: #94A3B8 !important;
+}
+
+html.dark .text-slate-400,
+html.dark .text-zinc-400 {
+  color: #64748B !important;
+}
+
+/* Ensure bright amber/yellow buttons and badges maintain crisp, dark text in dark mode */
+html.dark .bg-amber-500,
+html.dark .bg-amber-400,
+html.dark .bg-amber-300,
+html.dark .bg-yellow-400,
+html.dark .bg-yellow-500,
+html.dark button.bg-amber-500,
+html.dark button.bg-amber-400,
+html.dark .btn-amber {
+  color: #09090B !important;
+}
+
+html.dark .bg-amber-500 *,
+html.dark .bg-amber-400 *,
+html.dark .bg-amber-300 *,
+html.dark .bg-yellow-400 *,
+html.dark .bg-yellow-500 *,
+html.dark button.bg-amber-500 *,
+html.dark button.bg-amber-400 * {
+  color: #09090B !important;
+}
+
+/* QR Code containers MUST maintain pure white background so camera scanners can read them */
+html.dark .qr-code-bg,
+html.dark .qr-code-bg img,
+html.dark [data-qr-box] {
+  background-color: #FFFFFF !important;
+}
+
+/* Inputs, Selects, and Textareas */
+html.dark input:not([type="checkbox"]):not([type="radio"]),
+html.dark select,
+html.dark textarea {
+  background-color: #090D14 !important;
+  color: #F8FAFC !important;
+  border-color: rgba(148, 163, 184, 0.18) !important;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):focus,
+select:focus,
+textarea:focus {
+  border-color: #009CDC !important;
+  box-shadow: 0 0 0 2px rgba(0, 156, 220, 0.15);
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #71717A !important;
+}
+
+/* Status Badges in Dark Mode (muted) */
+html.dark .bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.12) !important;
+  color: #6EE7B7 !important;
+  border-color: rgba(16, 185, 129, 0.25) !important;
+}
+
+html.dark .bg-blue-50,
+html.dark .bg-sky-50 {
+  background-color: rgba(0, 156, 220, 0.12) !important;
+  color: #7DD3FC !important;
+  border-color: rgba(0, 156, 220, 0.25) !important;
+}
+
+html.dark .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.12) !important;
+  color: #FCD34D !important;
+  border-color: rgba(245, 158, 11, 0.25) !important;
+}
+
+html.dark .bg-rose-50,
+html.dark .bg-red-50 {
+  background-color: rgba(244, 63, 94, 0.12) !important;
+  color: #FDA4AF !important;
+  border-color: rgba(244, 63, 94, 0.25) !important;
+}
+
+html.dark .bg-purple-50,
+html.dark .bg-indigo-50 {
+  background-color: rgba(139, 92, 246, 0.12) !important;
+  color: #C4B5FD !important;
+  border-color: rgba(139, 92, 246, 0.25) !important;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #D4D4D8;
+  border-radius: 9999px;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background-color: #27272A;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #A1A1AA;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background-color: #3F3F46;
+}
+
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+/* ==========================================================================
+   Standard A4 Document Printing for Invoice
+   ========================================================================== */
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  #app {
+    display: none !important;
+  }
+
+  .print-modal-root {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    backdrop-filter: none !important;
+  }
+
+  .print-modal-card {
+    max-width: none !important;
+    max-height: none !important;
+    width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+    border-radius: 0 !important;
+  }
+
+  .print-modal-scroll {
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  #printable-invoice-document {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+}

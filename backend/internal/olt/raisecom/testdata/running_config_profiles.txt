@@ -1,0 +1,69 @@
+!Software  Version ISCOM6820-GPSC_ROAP_3.12.SP6.2_20230921 
+!command in config_first_mode
+create vlan 23,24,50,60 active
+create dba-profile 23 name CONTOH-1 type4 max 1228800
+create tr069-mng-profile 1
+tr069-mng-profile 1 acs-addr http://acs.contoh.net:9999/v1/acs
+!
+!command in vlan_mode
+vlan 24
+name 24CONTOH 
+quit
+!
+!command in gpon-onu-line-profile_mode
+gpon-onu-line-profile 23
+name CONTOH-1 
+fec upstream disable
+omcc encryption disable
+create tcont 1 dba-profile 23
+create gem 1 tcont 1
+gem 1 mapping 1 vlan 23
+quit
+gpon-onu-line-profile 245
+name ACS-CONTOH 
+fec upstream disable
+omcc encryption disable
+create tcont 1 dba-profile 24
+create gem 1 tcont 1
+gem 1 mapping 1 vlan 24
+create gem 2 tcont 1
+gem 2 mapping 1 vlan 50
+quit
+!
+!command in gpon-onu-service-profile_mode
+gpon-onu-service-profile 23
+name CONTOH-1 
+port-num ethernet 4 pots 2 veip 1
+veip 1 iphost 1
+iphost 1 mode pppoe
+iphost 1 native vlan 23
+iphost 1 service Internet 
+iphost 1 service mode route nat enable cos 5 portlist 1,2,3,4 ssidlist 1,2,3,4,5,6,7,8 
+quit
+gpon-onu-service-profile 60
+name FASUM 
+port-num ethernet 4 pots 2 veip 1
+iphost 1 mode dhcp
+iphost 1 native vlan 60
+iphost 1 service Internet 
+iphost 1 service mode bridge cos 5 ssidlist 1 
+quit
+gpon-onu-service-profile 247
+name ACS-CONTOH 
+port-num veip 1
+veip 1 tr-069-profile 1
+iphost 2 mode dhcp
+iphost 2 native vlan 50
+iphost 2 service management 
+iphost 2 access-control http enable
+quit
+!
+!command in gpon-olt_mode
+interface gpon-olt 3/1
+create gpon-onu 1 sn RCMG00000001 line-profile-id 245 service-profile-id 245
+quit
+!
+!command in gpon-onu_mode
+gpon-onu 3/1/1
+iphost 1 pppoe username 2400000001@contoh.id password secret
+quit

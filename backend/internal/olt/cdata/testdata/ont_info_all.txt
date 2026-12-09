@@ -1,0 +1,14 @@
+--------------------------------------------------------------------------------------------------
+  F/S P   Channel    ONT    SN               Control  Run     Config    Match     Last       Desc
+        (0:10g;1:1g) ID                      flag     state   state     state     down-cause  
+--------------------------------------------------------------------------------------------------
+  0/2 1      -       1      CDTC5071C6E5     Active   Online  success   match     dying-gasp 200000000016@broadband
+  0/2 1      -       2      CDTCA6D61E3B     Active   Offline initial   initial   LOS        200000000013
+  0/2 1      -       3      CDTC1D34182A     Active   Online  success   match     LOS        200000000017@broadband
+  0/2 1      -       4      CDTC50729A11     Active   Online  success   match     dying-gasp 200000000018@broadband
+  0/2 1      -       5      CDTCA6D19CC1     Active   Online  success   match     LOS        200000000019
+  0/2 1      -       6      CDTC1D3475AA     Active   Online  success   match     LOS        200000000013@contohnet.id
+  0/2 1      -       10     CDTC1DB834E5     Active   Offline initial   initial   dying-gasp 
+  0/2 1      -       12     CDTC1DB7EDDD     Active   Online  success   match     dying-gasp 
+  0/2 1      -       14     CDTC1DB7EDF5     Active   Offline initial   initial   LOS        
+  0/2 1      -       15     CDTC1DB7EDED     Active   Offline initial   initial   --         

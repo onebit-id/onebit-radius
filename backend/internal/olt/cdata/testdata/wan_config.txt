@@ -1,0 +1,24 @@
+-------------------------------------------------------------------------------------
+  WAN ID                           : 1 
+  WAN Name                         : -- 
+  Version                          : IPv4 
+  Connect mode                     : route 
+  Connect type                     : Internet 
+  VLAN mode                        : tag 
+  VLAN id                          : 23 
+  VLAN priority                    : 0 
+  Multicast vlan                   : disable 
+  MVLAN id                         : -- 
+  MTU                              : 1492 
+  DSP  mode                        : PPPoE 
+  Bridge port binding              :  eth-1, eth-2, ssid-1, 
+                                      5g-ssid-1, 
+  PPPoE service name               : 
+  PPPoE username                   : 200000000015@broadband
+  PPPoE password                   : 000008
+  IPv4 address                     : -
+  IPv4 mask                        : -
+  IPv4 gateway                     : -
+  IPv4 primary DNS                 : -
+  IPv4 secondary DNS               : -
+-------------------------------------------------------------------------------------

@@ -1,0 +1,69 @@
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Environment Variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Node.js
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+node_modules/
+dist/
+dist-ssr/
+
+# Go
+# Binaries for programs and plugins
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Archives and large files
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.ova
+*.iso
+
+# Project specific built binaries
+backend/backend
+goradius/goradius
+chr-7.23.2/
+chr-7.23.2.ova.zip
+# Business data exports (may contain customer PII) — never commit
+*.xlsx
+*.xls
+*.csv
+!backend/internal/**/testdata/*.csv
+
+# Built server binaries
+backend/bin/

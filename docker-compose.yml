@@ -1,0 +1,164 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  customer-web:
+    build:
+      context: .
+      dockerfile: Dockerfile.customer
+    ports:
+      - "${CUSTOMER_PORT:-8082}:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    ports:
+      - "8081:8080"
+    environment:
+      PG_HOST: postgres
+      PG_PORT: "5432"
+      PG_USER: ${POSTGRES_USER:-radius}
+      PG_PASSWORD: ${POSTGRES_PASSWORD:-radius}
+      PG_DB: ${POSTGRES_DB:-radius}
+      # WhatsApp invoice notifications via GoWA (leave WA_GOWA_URL empty to disable)
+      WA_GOWA_URL: ${WA_GOWA_URL:-http://gowa:3000}
+      WA_GOWA_BASIC_AUTH: ${WA_GOWA_BASIC_AUTH:-onebit:changeme}
+      WA_WEBHOOK_SECRET: ${WA_WEBHOOK_SECRET:-}
+      WA_PORTAL_URL: ${WA_PORTAL_URL:-}
+      # Platform-wide rate limits (tenants cannot change these)
+      WA_MIN_INTERVAL_SEC: ${WA_MIN_INTERVAL_SEC:-60}
+      WA_INTERVAL_JITTER_SEC: ${WA_INTERVAL_JITTER_SEC:-10}
+      WA_HOURLY_LIMIT: ${WA_HOURLY_LIMIT:-60}
+      WA_DAILY_LIMIT: ${WA_DAILY_LIMIT:-400}
+      # false = kirim kapan saja (jam mulai/selesai diabaikan)
+      WA_SEND_WINDOW_ENABLED: ${WA_SEND_WINDOW_ENABLED:-true}
+      WA_SEND_START_HOUR: ${WA_SEND_START_HOUR:-8}
+      WA_SEND_END_HOUR: ${WA_SEND_END_HOUR:-20}
+      WA_LEAD_DAYS: ${WA_LEAD_DAYS:-7}
+      # Cloudflare Turnstile (Admin Login)
+      TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-${VITE_TURNSTILE_SITE_KEY:-}}
+      TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
+      # Encryption & OLT/ACS integration
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:?set ENCRYPTION_KEY in .env}
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
+      GENIEACS_NBI_URL: http://genieacs:7557
+      OLT_TIMEZONE: ${OLT_TIMEZONE:-Asia/Jakarta}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  worker:
+    build: ./backend
+    command: ["/server", "worker"]
+    stop_grace_period: 30s
+    environment:
+      PG_HOST: postgres
+      PG_PORT: "5432"
+      PG_USER: ${POSTGRES_USER:-radius}
+      PG_PASSWORD: ${POSTGRES_PASSWORD:-radius}
+      PG_DB: ${POSTGRES_DB:-radius}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:?set ENCRYPTION_KEY in .env}
+      POLL_MIN_INTERVAL: ${POLL_MIN_INTERVAL:-10m}
+      POLL_MAX_INTERVAL: ${POLL_MAX_INTERVAL:-20m}
+      POLL_CONCURRENCY: ${POLL_CONCURRENCY:-5}
+      DETAIL_INTERVAL: ${DETAIL_INTERVAL:-30m}
+      DETAIL_CONCURRENCY: ${DETAIL_CONCURRENCY:-10}
+      SNMP_INTERVAL: ${SNMP_INTERVAL:-1m}
+      OLT_TIMEZONE: ${OLT_TIMEZONE:-Asia/Jakarta}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  genieacs:
+    image: drumsergio/genieacs:1.2.16.7
+    environment:
+      GENIEACS_MONGODB_CONNECTION_URL: mongodb://genieacs-mongo:27017/genieacs
+      GENIEACS_FS_HOSTNAME: ${ACS_PUBLIC_HOST:-127.0.0.1}
+      GENIEACS_FS_PORT: "7567"
+      GENIEACS_UI_JWT_SECRET: ${ACS_UI_JWT_SECRET:-ui-tidak-dibuka}
+    ports:
+      - "0.0.0.0:${ACS_CWMP_PORT:-7547}:7547"
+      - "0.0.0.0:${ACS_FS_PORT:-7567}:7567"
+      - "127.0.0.1:7557:7557"
+    depends_on:
+      genieacs-mongo:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null 'http://127.0.0.1:7557/presets/?limit=1' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      start_period: 20s
+      retries: 5
+    restart: unless-stopped
+
+  genieacs-mongo:
+    image: mongo:8.0
+    command: ["--wiredTigerCacheSizeGB", "${ACS_MONGO_CACHE_GB:-1}"]
+    volumes:
+      - acsdata:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      start_period: 20s
+      retries: 5
+    restart: unless-stopped
+
+  # GoWA: one instance, one device slot per tenant. Deliberately no published
+  # port: only the backend may reach it (its basic auth is global).
+  gowa:
+    image: aldinokemal2104/go-whatsapp-web-multidevice:${GOWA_VERSION:-v9.10.0}
+    command: ["rest"]
+    environment:
+      APP_BASIC_AUTH: ${WA_GOWA_BASIC_AUTH:-onebit:changeme}
+      WHATSAPP_WEBHOOK: http://backend:8080/api/public/whatsapp/webhook
+      WHATSAPP_WEBHOOK_SECRET: ${WA_WEBHOOK_SECRET:-}
+      WHATSAPP_WEBHOOK_EVENTS: device.logged_out,device.temporary_ban
+    volumes:
+      - gowa_storage:/app/storages
+    restart: unless-stopped
+
+  goradius:
+    build: ./goradius
+    ports:
+      - "1812:1812/udp"
+      - "1813:1813/udp"
+    environment:
+      PG_HOST: postgres
+      PG_PORT: "5432"
+      PG_USER: ${POSTGRES_USER:-radius}
+      PG_PASSWORD: ${POSTGRES_PASSWORD:-radius}
+      PG_DB: ${POSTGRES_DB:-radius}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-radius}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-radius}
+      POSTGRES_DB: ${POSTGRES_DB:-radius}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-radius}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  gowa_storage:
+  acsdata:
